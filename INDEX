@@ -1,0 +1,196 @@
+index.html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Base de Consulta – Produtos Naturais</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      padding: 40px;
+    }
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: #020617;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+    .boxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .box {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .box h2 {
+      margin-top: 0;
+      font-size: 18px;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    .ok { border-left: 5px solid #22c55e; }
+    .no { border-left: 5px solid #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Base de Consulta – Liberação de Uso</h1>
+
+    <label><strong>Produto</strong></label>
+    <select id="produto" onchange="atualizar()">
+      <option value="">Selecione o produto</option>
+      <option value="black_caps">Secaps Black Cápsulas</option>
+      <option value="black_cha">Secaps Black Chá</option>
+      <option value="max">Secaps Max</option>
+      <option value="toop">Toop Cor</option>
+      <option value="passa">Passa Tudo</option>
+      <option value="long">Long Beauty</option>
+    </select>
+
+    <div class="boxes">
+      <div class="box ok">
+        <h2>⚠️ Liberado somente com OK médico</h2>
+        <ul id="ok_medico"></ul>
+      </div>
+      <div class="box no">
+        <h2>❌ Não pode usar</h2>
+        <ul id="nao_pode"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dados = {
+      black_caps: {
+        ok: [
+          "Diabetes ou pré-diabetes em uso de medicamento",
+          "Tireoide (hipo ou hiper)",
+          "Ansiedade ou crises de pânico",
+          "Gordura no fígado",
+          "Cálculo renal",
+          "Uso de medicamentos contínuos",
+          "Doenças autoimunes"
+        ],
+        nao: [
+          "Pressão alta",
+          "Arritmia",
+          "Marca-passo",
+          "Doença cardíaca",
+          "Gestantes",
+          "Lactantes"
+        ]
+      },
+      black_cha: {
+        ok: [
+          "Pré-diabetes",
+          "Diabetes medicamentosa",
+          "Tireoide",
+          "Gordura no fígado",
+          "Uso de medicamentos contínuos",
+          "Ansiedade"
+        ],
+        nao: [
+          "Pressão alta",
+          "Arritmia",
+          "Marca-passo",
+          "Gestantes",
+          "Lactantes"
+        ]
+      },
+      max: {
+        ok: [
+          "Diabetes medicamentosa",
+          "Doença renal",
+          "Doença hepática",
+          "Uso contínuo de medicamentos"
+        ],
+        nao: [
+          "Gestantes",
+          "Lactantes"
+        ]
+      },
+      toop: {
+        ok: [
+          "Problemas cardíacos",
+          "Arritmia",
+          "Marca-passo",
+          "Uso de medicamentos contínuos"
+        ],
+        nao: [
+          "Doença cardíaca grave",
+          "Gestantes",
+          "Lactantes"
+        ]
+      },
+      passa: {
+        ok: [
+          "Doenças intestinais",
+          "Uso contínuo de medicamentos",
+          "Histórico de cirurgia intestinal"
+        ],
+        nao: [
+          "Gestantes",
+          "Lactantes"
+        ]
+      },
+      long: {
+        ok: [
+          "Doença renal",
+          "Uso de medicamentos contínuos",
+          "Doenças autoimunes"
+        ],
+        nao: [
+          "Gestantes",
+          "Lactantes"
+        ]
+      }
+    };
+
+    function atualizar() {
+      const produto = document.getElementById('produto').value;
+      const okList = document.getElementById('ok_medico');
+      const naoList = document.getElementById('nao_pode');
+      okList.innerHTML = '';
+      naoList.innerHTML = '';
+
+      if (!produto) return;
+
+      dados[produto].ok.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        okList.appendChild(li);
+      });
+
+      dados[produto].nao.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        naoList.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>
